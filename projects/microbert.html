@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MicroBERT — eSPUD Research</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    .project-hero {
+      padding: calc(var(--nav-height) + 4rem) 0 4rem;
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+    }
+    .project-hero__breadcrumb {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    .project-hero__breadcrumb a { color: var(--accent); }
+    .project-hero__status {
+      display: inline-block;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--green);
+      margin-bottom: 1rem;
+    }
+    .project-hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+    .project-hero__desc {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      max-width: 700px;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+    .project-hero__tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .project-content { display: grid; grid-template-columns: 1fr 300px; gap: 3rem; }
+    .project-sidebar { position: sticky; top: calc(var(--nav-height) + 2rem); align-self: start; }
+    .sidebar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .sidebar-card h4 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .sidebar-card__item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+    }
+    .sidebar-card__item:last-child { border-bottom: none; }
+    .sidebar-card__label { color: var(--text-muted); }
+    .sidebar-card__value { font-weight: 600; }
+    .project-section { margin-bottom: 3rem; }
+    .project-section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .project-section p {
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    @media (max-width: 768px) {
+      .project-content { grid-template-columns: 1fr; }
+      .project-sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo">
+        <img src="../assets/logo.png" alt="eSPUD" width="32" height="32">
+        <span>eSPUD</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#projects">Research</a></li>
+        <li><a href="../index.html#showcase">Showcase</a></li>
+        <li><a href="../index.html#media">Media</a></li>
+        <li><a href="../index.html#publications">Publications</a></li>
+        <li><a href="../index.html#team">Team</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="project-hero">
+    <div class="container">
+      <div class="project-hero__breadcrumb">
+        <a href="../index.html">eSPUD</a> / <a href="../index.html#projects">Research</a> / MicroBERT
+      </div>
+      <div class="project-hero__status">Active</div>
+      <h1>MicroBERT</h1>
+      <p class="project-hero__desc">Sub-256KB transformer models for natural language understanding on Cortex-M4 microcontrollers. Achieves 89% of BERT-base accuracy at 1/400th the size.</p>
+      <div class="project-hero__tags">
+        <span class="tag">NLP</span>
+        <span class="tag">Quantization</span>
+        <span class="tag">ARM Cortex</span>
+        <span class="tag">TinyML</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="project-content">
+        <div class="project-main">
+
+          <div class="project-section">
+            <h2>Overview</h2>
+            <p>MicroBERT is a family of extremely compressed transformer models designed for natural language understanding tasks on ARM Cortex-M class microcontrollers. The project demonstrates that meaningful NLU capability can exist within the severe memory constraints of embedded devices.</p>
+            <p>Through a multi-stage compression pipeline combining knowledge distillation, structured pruning, and mixed-precision quantization, we achieve models as small as 248KB that retain 89.2% of BERT-base accuracy on GLUE benchmark tasks.</p>
+          </div>
+
+          <div class="project-section">
+            <h2>Key Results</h2>
+            <p>Our smallest model, MicroBERT-S, runs inference in 30ms on a 168MHz Cortex-M4 processor, enabling real-time NLU on battery-powered devices. The model consumes only 12.4mW during inference — compatible with energy harvesting power sources.</p>
+            <div class="report__table">
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Variant</th>
+                      <th>Size</th>
+                      <th>GLUE</th>
+                      <th>Latency</th>
+                      <th>Power</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="highlight-row">
+                      <td><strong>MicroBERT-S</strong></td>
+                      <td>248 KB</td>
+                      <td>73.2%</td>
+                      <td>30 ms</td>
+                      <td>12.4 mW</td>
+                    </tr>
+                    <tr class="highlight-row">
+                      <td><strong>MicroBERT-M</strong></td>
+                      <td>512 KB</td>
+                      <td>76.8%</td>
+                      <td>67 ms</td>
+                      <td>18.1 mW</td>
+                    </tr>
+                    <tr class="highlight-row">
+                      <td><strong>MicroBERT-L</strong></td>
+                      <td>1.2 MB</td>
+                      <td>79.4%</td>
+                      <td>142 ms</td>
+                      <td>24.7 mW</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-section">
+            <h2>Approach</h2>
+            <p>The compression pipeline operates in four stages:</p>
+            <p><strong>1. Knowledge Distillation:</strong> A 4-layer student model learns from the full 12-layer BERT-base teacher, reducing parameter count from 110M to 14M while preserving 95% of the teacher's capability.</p>
+            <p><strong>2. Structured Pruning:</strong> Attention heads and FFN neurons are ranked by importance scores computed during a calibration pass. The bottom 60% are removed, yielding a 5.6M parameter model.</p>
+            <p><strong>3. Mixed-Precision Quantization:</strong> A calibration-aware scheme assigns 8-bit precision to sensitive attention layers and 4-bit precision to FFN layers, reducing the model to 248KB.</p>
+            <p><strong>4. Deployment Optimization:</strong> TFLite Micro compilation with operator fusion, buffer planning, and Cortex-M4 SIMD intrinsics for maximum throughput.</p>
+          </div>
+
+        </div>
+        <aside class="project-sidebar">
+          <div class="sidebar-card">
+            <h4>Project Details</h4>
+            <div class="sidebar-card__item">
+              <span class="sidebar-card__label">Status</span>
+              <span class="sidebar-card__value" style="color: var(--green);">Active</span>
+            </div>
+            <div class="sidebar-card__item">
+              <span class="sidebar-card__label">Started</span>
+              <span class="sidebar-card__value">Sep 2025</span>
+            </div>
+            <div class="sidebar-card__item">
+              <span class="sidebar-card__label">Lead</span>
+              <span class="sidebar-card__value">S. Chen</span>
+            </div>
+            <div class="sidebar-card__item">
+              <span class="sidebar-card__label">Team Size</span>
+              <span class="sidebar-card__value">4</span>
+            </div>
+            <div class="sidebar-card__item">
+              <span class="sidebar-card__label">Target HW</span>
+              <span class="sidebar-card__value">Cortex-M4</span>
+            </div>
+          </div>
+          <div class="sidebar-card">
+            <h4>Links</h4>
+            <div style="display:flex;flex-direction:column;gap:0.5rem;">
+              <a href="#" class="btn btn--ghost btn--sm" style="width:100%;justify-content:center;">Paper (PDF)</a>
+              <a href="#" class="btn btn--ghost btn--sm" style="width:100%;justify-content:center;">Code (GitHub)</a>
+              <a href="#" class="btn btn--ghost btn--sm" style="width:100%;justify-content:center;">Dataset</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom">
+        <p>&copy; 2026 eSPUD Research. Built for open science.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('nav--scrolled', window.scrollY > 50);
+    }, { passive: true });
+  </script>
+</body>
+</html>
